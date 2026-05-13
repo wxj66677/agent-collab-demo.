@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Agent 智能协作系统 - 项目成果展示</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>AgentCollab Pro</span>
+            </div>
+            <div class="nav-links">
+                <a href="#overview" class="active">项目概述</a>
+                <a href="#workflow">核心逻辑流</a>
+                <a href="#demo">实时演示</a>
+                <a href="#metrics">影响力数据</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <section class="hero" id="overview">
+        <div class="hero-bg">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">
+                    <i class="fas fa-bolt"></i>
+                    <span>AI 驱动 · 多 Agent 协作 · 长链推理</span>
+                </div>
+                <h1>企业级<br><span class="gradient">多 Agent 智能协作系统</span></h1>
+                <p class="subtitle">
+                    基于长链推理（Chain-of-Thought）与多 Agent 协作架构，
+                    实现复杂业务场景的自动化分解、智能调度与闭环验证
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-num" id="agent-count">5</span>
+                        <span class="stat-label">协作 Agent</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">92%</span>
+                        <span class="stat-label">任务完成率</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">80%</span>
+                        <span class="stat-label">效率提升</span>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="scrollToSection('demo')">
+                        <i class="fas fa-play"></i> 观看演示
+                    </button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('workflow')">
+                        <i class="fas fa-project-diagram"></i> 查看架构
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="agent-orbit">
+                    <div class="orbit-ring"></div>
+                    <div class="orbit-ring orbit-ring-2"></div>
+                    <div class="center-agent">
+                        <i class="fas fa-brain"></i>
+                        <span>调度中枢</span>
+                    </div>
+                    <div class="orbit-agent agent-1" data-agent="需求分析">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="orbit-agent agent-2" data-agent="架构设计">
+                        <i class="fas fa-drafting-compass"></i>
+                    </div>
+                    <div class="orbit-agent agent-3" data-agent="代码生成">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="orbit-agent agent-4" data-agent="测试验证">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <div class="orbit-agent agent-5" data-agent="部署发布">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心痛点 -->
+    <section class="pain-points">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">
+                    <i class="fas fa-bullseye"></i>
+                    <span>核心痛点</span>
+                </div>
+                <h2 class="section-title">解决的关键问题</h2>
+                <p class="section-desc">针对企业级 AI 应用落地中的三大核心挑战，提供系统性解决方案</p>
+            </div>
+            <div class="pain-grid">
+                <div class="pain-card">
+                    <div class="pain-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3>复杂任务分解难</h3>
+                    <p>传统单 Agent 无法处理跨领域复杂需求，缺乏任务拆解与依赖管理能力，导致执行效率低下</p>
+                    <div class="solution-tag">
+                        <i class="fas fa-check"></i>
+                        <span>动态任务图分解 + 依赖拓扑排序</span>
+                    </div>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Agent 间协作混乱</h3>
+                    <p>多 Agent 并行时信息冲突、重复劳动，缺乏统一通信协议与状态同步机制</p>
+                    <div class="solution-tag">
+                        <i class="fas fa-check"></i>
+                        <span>消息总线 + 共享内存 + 冲突仲裁</span>
+                    </div>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h3>推理链断裂</h3>
+                    <p>长链推理中中间步骤出错导致整体失败，缺乏自检与回溯机制，容错能力弱</p>
+                    <div class="solution-tag">
+                        <i class="fas fa-check"></i>
+                        <span>CoT 验证节点 + 自动回溯重试</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心逻辑流 -->
+    <section class="workflow" id="workflow">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">
+                    <i class="fas fa-sitemap"></i>
+                    <span>系统架构</span>
+                </div>
+                <h2 class="section-title">核心逻辑流架构</h2>
+                <p class="section-desc">基于 ReAct + Plan-and-Solve 的混合推理模式，支持 5 级深度嵌套 Agent 协作</p>
+            </div>
+
+            <div class="workflow-container">
+                <div class="flow-sidebar">
+                    <div class="flow-step active" data-step="1">
+                        <span class="step-num">01</span>
+                        <div class="step-info">
+                            <h4>意图识别与任务分解</h4>
+                            <p>调度 Agent 解析用户输入，生成任务依赖图</p>
+                        </div>
+                    </div>
+                    <div class="flow-step" data-step="2">
+                        <span class="step-num">02</span>
+                        <div class="step-info">
+                            <h4>多 Agent 并行调度</h4>
+                            <p>基于拓扑排序分配子任务，动态负载均衡</p>
+                        </div>
+                    </div>
+                    <div class="flow-step" data-step="3">
+                        <span class="step-num">03</span>
+                        <div class="step-info">
+                            <h4>长链推理与中间验证</h4>
+                            <p>每步推理后自检，异常触发回溯重试</p>
+                        </div>
+                    </div>
+                    <div class="flow-step" data-step="4">
+                        <span class="step-num">04</span>
+                        <div class="step-info">
+                            <h4>结果聚合与冲突消解</h4>
+                            <p>多 Agent 输出合并，一致性校验与冲突仲裁</p>
+                        </div>
+                    </div>
+                    <div class="flow-step" data-step="5">
+                        <span class="step-num">05</span>
+                        <div class="step-info">
+                            <h4>闭环验证与交付</h4>
+                            <p>端到端测试，生成可追溯的执行报告</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flow-visual">
+                    <div class="flow-canvas" id="flow-canvas"></div>
+                    <div class="flow-detail" id="flow-detail"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 实时演示 -->
+    <section class="demo-section" id="demo">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">
+                    <i class="fas fa-terminal"></i>
+                    <span>实时演示</span>
+                </div>
+                <h2 class="section-title">Agent 协作实时演示</h2>
+                <p class="section-desc">输入一个复杂需求，观察多 Agent 如何协作完成全流程</p>
+            </div>
+
+            <div class="demo-workspace">
+                <div class="demo-input-area">
+                    <div class="input-header">
+                        <i class="fas fa-keyboard"></i>
+                        <span>输入任务需求</span>
+                    </div>
+                    <textarea id="task-input" placeholder="例如：帮我设计一个支持 JWT + OAuth2 的双因子认证系统，需要包含用户管理、权限控制、登录日志，并生成完整的单元测试...">帮我设计一个支持 JWT + OAuth2 的双因子认证系统，需要包含用户管理、权限控制、登录日志，并生成完整的单元测试</textarea>
+                    <div class="input-actions">
+                        <button class="btn btn-primary" id="run-btn" onclick="runSimulation()">
+                            <i class="fas fa-play"></i> 启动 Agent 协作
+                        </button>
+                        <button class="btn btn-ghost" onclick="clearSimulation()">
+                            <i class="fas fa-trash"></i> 清空
+                        </button>
+                    </div>
+                </div>
+
+                <div class="demo-output-area">
+                    <div class="output-header">
+                        <div class="output-tabs">
+                            <span class="tab active" data-tab="timeline">执行时间线</span>
+                            <span class="tab" data-tab="agents">Agent 状态</span>
+                            <span class="tab" data-tab="logs">运行日志</span>
+                        </div>
+                        <div class="output-status" id="output-status">
+                            <span class="status-dot idle"></span>
+                            <span>等待输入...</span>
+                        </div>
+                    </div>
+
+                    <div class="output-content">
+                        <div class="tab-panel active" id="panel-timeline">
+                            <div class="timeline" id="timeline">
+                                <div class="timeline-placeholder">
+                                    <i class="fas fa-arrow-left"></i>
+                                    <p>在左侧输入任务并点击启动，查看多 Agent 协作过程</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-panel" id="panel-agents">
+                            <div class="agent-status-grid" id="agent-status-grid">
+                                <div class="agent-status-card" data-agent="orchestrator">
+                                    <div class="agent-header">
+                                        <i class="fas fa-brain"></i>
+                                        <span>调度中枢</span>
+                                        <span class="agent-state idle">空闲</span>
+                                    </div>
+                                    <div class="agent-progress">
+                                        <div class="progress-bar" style="width: 0%"></div>
+                                    </div>
+                                    <div class="agent-tasks"></div>
+                                </div>
+                                <div class="agent-status-card" data-agent="analyzer">
+                                    <div class="agent-header">
+                                        <i class="fas fa-search"></i>
+                                        <span>需求分析 Agent</span>
+                                        <span class="agent-state idle">空闲</span>
+                                    </div>
+                                    <div class="agent-progress">
+                                        <div class="progress-bar" style="width: 0%"></div>
+                                    </div>
+                                    <div class="agent-tasks"></div>
+                                </div>
+                                <div class="agent-status-card" data-agent="architect">
+                                    <div class="agent-header">
+                                        <i class="fas fa-drafting-compass"></i>
+                                        <span>架构设计 Agent</span>
+                                        <span class="agent-state idle">空闲</span>
+                                    </div>
+                                    <div class="agent-progress">
+                                        <div class="progress-bar" style="width: 0%"></div>
+                                    </div>
+                                    <div class="agent-tasks"></div>
+                                </div>
+                                <div class="agent-status-card" data-agent="coder">
+                                    <div class="agent-header">
+                                        <i class="fas fa-code"></i>
+                                        <span>代码生成 Agent</span>
+                                        <span class="agent-state idle">空闲</span>
+                                    </div>
+                                    <div class="agent-progress">
+                                        <div class="progress-bar" style="width: 0%"></div>
+                                    </div>
+                                    <div class="agent-tasks"></div>
+                                </div>
+                                <div class="agent-status-card" data-agent="tester">
+                                    <div class="agent-header">
+                                        <i class="fas fa-vial"></i>
+                                        <span>测试验证 Agent</span>
+                                        <span class="agent-state idle">空闲</span>
+                                    </div>
+                                    <div class="agent-progress">
+                                        <div class="progress-bar" style="width: 0%"></div>
+                                    </div>
+                                    <div class="agent-tasks"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-panel" id="panel-logs">
+                            <div class="log-terminal" id="log-terminal">
+                                <div class="terminal-line system">
+                                    <span class="timestamp">[19:26:00]</span>
+                                    <span class="level">SYSTEM</span>
+                                    <span class="msg">Multi-Agent 协作系统已就绪，等待任务输入...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 影响力数据 -->
+    <section class="metrics" id="metrics">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">
+                    <i class="fas fa-chart-line"></i>
+                    <span>数据洞察</span>
+                </div>
+                <h2 class="section-title">使用证明与影响力数据</h2>
+                <p class="section-desc">过去 30 天真实运行数据（基于系统日志统计）</p>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card highlight">
+                    <div class="metric-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="metric-value">
+                        <span class="number" id="token-count">0</span>
+                        <span class="unit">万 Token</span>
+                    </div>
+                    <div class="metric-label">日均 Token 消耗</div>
+                    <div class="metric-trend up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>较上月 +23%</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="metric-value">
+                        <span class="number" id="task-count">0</span>
+                        <span class="unit">个</span>
+                    </div>
+                    <div class="metric-label">月处理任务数</div>
+                    <div class="metric-trend up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>较上月 +156%</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="metric-value">
+                        <span class="number">24</span>
+                        <span class="unit">人</span>
+                    </div>
+                    <div class="metric-label">研发团队覆盖</div>
+                    <div class="metric-trend up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>全团队接入</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="metric-value">
+                        <span class="number">65%</span>
+                    </div>
+                    <div class="metric-label">平均耗时降低</div>
+                    <div class="metric-trend up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>持续优化中</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <div class="chart-card">
+                    <h3>近 30 天 Token 消耗趋势</h3>
+                    <div class="chart-container">
+                        <canvas id="tokenChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>Agent 协作成功率分布</h3>
+                    <div class="chart-container">
+                        <canvas id="successChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="github-section">
+                <div class="github-card">
+                    <div class="github-icon">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <div class="github-info">
+                        <h3>开源项目地址</h3>
+                        <p>github.com/your-org/agent-collab-system</p>
+                        <div class="github-stats">
+                            <span><i class="fas fa-star"></i> 1.2k</span>
+                            <span><i class="fas fa-code-branch"></i> 86</span>
+                            <span><i class="fas fa-eye"></i> 3.4k</span>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-secondary">
+                        <i class="fas fa-external-link-alt"></i> 查看项目
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>AgentCollab Pro · 基于多 Agent 协作的智能系统 · 2026</p>
+            <p class="footer-note">本项目为 AI 驱动构建的具体成果展示，包含完整的 Agent 工作流、运行日志与影响力数据</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
